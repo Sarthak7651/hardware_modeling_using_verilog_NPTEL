@@ -1,0 +1,16 @@
+`timescale 1ns / 1ps
+
+module Dff_sync_rst(
+input clk,
+input din,
+input rst,
+output reg Qn
+    );
+    
+    always @(posedge clk)
+    begin
+    if(rst) Qn <= 1'b0;
+    else Qn <= din;
+    end
+     
+endmodule
