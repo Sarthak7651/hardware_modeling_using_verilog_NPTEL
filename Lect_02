@@ -1,0 +1,24 @@
+design representation :- a design can be represented at various level from three different point of view known as behavioral,structural,physical.
+
+behavioral representataion :-
+> specifies how a particular design should reposnd to a given set of inputs.
+> may be specified by 
+  * boolean equations
+  * table sof inputts and output values.
+  * algorithms written in standard HLL like C.
+  * algorithms written nspecial HDL like verilog and VHDL.
+
+example :- full adder
+module full_adder
+(input a,b,c,output s,cy);
+assign s = a^b^c;
+assign cy = a&b | b&c | c&a;
+endmodule
+
+> at the structural level the level od abstraction are 
+  * the module (function level)
+  * the gate level
+  * the transistor level
+  * any combination of level
+
+> in each successive level more details is revealed about the implementation.
