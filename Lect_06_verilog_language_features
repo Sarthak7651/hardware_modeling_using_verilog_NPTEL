@@ -1,0 +1,24 @@
+concept of verilog "module" :-
+> in verilog,the basic unit of hardware is called a moduule.
+> a module cannot contain definition of other modules.
+> a module can,however,be instantiated within another module.
+> instantiation allows the creation of hierarchy in verilog description.
+
+point to note:-
+> the "assign" statement represent continuous assignment whereby the variables on the LHS side updated whenever the expression on the RHS changes.
+> assign variable = expression;
+> the LHS must be a 'net' type variable,typically a 'wire'.
+> the RHS can contain both "register" and "net" type variable.
+> a verilog module can contain any number of "assign" statemnt they are typically laced in the beginning after theh port declarations.
+> the "assign" statement models behavioral design style and is typically used to model combinational circits.
+
+data types in verilog :-
+a variable i verilig belongs to one of two data types :
+1.NET 
+> must be continuously driven
+> cannot be used to store a value (FF and LATCH)
+> used to model connections between continuous assignment and instantiations.
+
+2.REGISTER
+> retains the last value assigned to it.
+> often used to represent storage elements,but sometimes it can translate to aombinational also.
