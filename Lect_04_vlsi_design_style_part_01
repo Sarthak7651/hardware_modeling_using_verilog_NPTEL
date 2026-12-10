@@ -1,0 +1,26 @@
+VLSI design cycle :-
+system specification -> functional design -> logic design -> circuit design -> physical design -> design verification >- fabrication -> packaging,testing and debugging
+
+physical design :-
+> convert a circuit description into a geometric description - this description is used for fabriction of the chip.
+> basic steps in the physical design cycle :
+  * partitioning,floorplaning and placement
+  * routing
+  * STA
+  * signal integrity and crosstalk analysis
+  * physical verification and sigoff 
+
+
+> programmabale logic devices (FPGA,GATE ARRAY)
+> standard cell(semi custom design)
+> full custom design 
+
+look up table (LUT) :-
+> combinational logic is stored in 16*1 SRAM LUT in a CLB.
+> capacity is limited by number of inputs not complexity.
+> choose to use each function generator as a 4-input logic(LUT) or as high-speed RAM.
+> a function f = ~a&b | ~b&c&d ;
+> the mapping process :
+  * creat the truth table of the 4-variable function.
+  * load the output column into the SRAM corresponding to the LUT.
+  * apply the function input to the LUT inputs.
