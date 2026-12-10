@@ -1,0 +1,29 @@
+why do we use verilg ?
+> to design a digiral system as a set of modules.
+> each of the modules will have an interface to other modules,in addition to its description.
+> two way to specifying a module :
+  * by specifying its internal logic structure (called structural representation).
+  * by describing its behaviour in a programm - like manner (called behavioral representation).
+> the modules are inter connected using nets which allow them to work with each other.
+
+what next ?
+after specifying the system in verilog,we can do two things:
+1.simulate the system and verify the programm,just like a programm written in HLL,requires a test-bench or test runers that specifies the input that are to be applied and the way the output are to be displayed.
+2.use a synthesis tool to map in to hardware.
+  * convert it to a netlist of low-level primitives.
+  * the hardware can be ASIC or FPGA.
+  * when the design is mapped to hardware we do not need TB for simulation any more.
+  * signals can be actually applied from some source(e.g. signal generator) and response evaluated by some equipment(e.g oscilloscope)
+
+using ASIC as a hardware target :- 
+> when high performance and high packing density is required ? 
+> when the manufactured hardware is expected to be used in large numbers.
+
+using FPGA as a hardwrae target :- 
+> when fast turnaround time is required to validate the design.
+> the mapping can be done in the labratory itself with a FPGA kit and associated software.
+> there is a tradeoff in performance.
+
+how to simulate verilog modules :-
+> using a TB to verify the functionality of a design coded in verilog (called DUT) comparising of a set of stimulus for DUT and a monitor which capture or analyzes the output of the DUT.
+> the input and output of DUT need to be conneceted with DUT.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
