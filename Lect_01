@@ -1,0 +1,30 @@
+moore's law :- number of transistor in a single chip will get double in 18 months.
+design idea -> behavioral design -> data path design -> logic design -> pyhsical design -> manufacturing -> chip/board
+
+behavioral design :- 
+> specify  the functionality of the design in term of its behaviour.
+> various way of specifying : boolean expression,FSM Behaviour,in the form of high level algorithm
+> needs to be sythesized into more detailed specification for hardware realization.
+
+data pathdesign :-
+> generate a netlist of RTL components,like register adder,multiper,mux,decoder.
+> a netlist is a directed graph where the vertices indicate component and edges indicates interconnections.
+> a netlist specification is also refer to as structural design
+  * netlist may be specified at various level where the components may be functional modules,gates or transistors.
+  * systematically transformed form one level to the next.
+
+logic design :-
+> generate a netlist of gate/FF or standard cells.
+> a standard cell is pre-design circuit module (like gate,FF,mux) at layout level.
+> various logic optimization technique are used to obtain a cost effective design.
+> there may be conflicting requirements during optimization
+  * minimum number of gates
+  * minimum number of gate levels(i.e. delay)
+  * minimize signal transition activities.(i.e. dynamic power)
+
+physical design and manufacturing :-
+> generate  a final layout that can be sent for fabrication.
+> the layout contains a large number of regular geometric shaps,corresponding to the different fabrication layers.
+> alternating the final traget may be FPGA where technologies mapping from the gate level netlist is used.
+  * can be programm in field 
+  * much greater flexibility but less speed.
