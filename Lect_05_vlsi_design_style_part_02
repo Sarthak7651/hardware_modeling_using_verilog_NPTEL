@@ -1,0 +1,92 @@
+gate array :-
+> something that come right after FPGA.
+> falls between two extreams FPGA and ASIC.
+> in view of the speed of prototyping capabilities,the gate array comes after the FPGA.
+> deisgn implementation of 
+  * FPGA chip is done with user programming
+  * gate array is done with metal mask design and processing
+> gate array implementataion requires a two-step manufacturing process.
+a. the first phase,which is based an generic(standard) masks,results in an array of uncommitted transistor on each gate array chip.
+b. these uncommitted chip can be customized later,which is completed by defining the metal interconnectes between the transistor of the array.
+> the gate array chip utilization factor is higher than that of FPGA.the used chip area divided by the total chip area.
+> chip speed is also higher.more customized design can be achieved with metal mask design.
+> typical gate array chips can implement million of logic gate.
+
+standard cell based design :-
+standard cell based ( semi custom) : use some predesign cell from libraray
+full custom
+
+one of most prevalent design style also called as semi-custom design style 
+basic idea :-
+> commonly used logic cel are developed and stored in standard cell library.
+> typically libraray may contain a few hundered cells.
+
+CHARACTERISTICS OF CELL
+
+• Each cell is designed with fixed height.
+  - To enable automated placement of the cell and routing of inter-cell connections.
+  - A number of cells can be abutted side by side to form rows.
+
+• The power and ground rails typically run parallel to the upper and lower boundaries of the cell.
+  - Neighbouring cells share a common power and ground bus.
+
+• The input and output pins are located on the upper and lower boundaries of the cell.
+
+• The cell placement is very regular, and everything is placed in terms of rows.
+
+FLOOR PLAN FOR STANDARD CELL DESIGN
+
+• Inside the I/O frame, which is reserved for I/O cells, the chip area contains rows or columns of standard cells.
+
+  - Between cell rows are channels for routing.
+  - Over-the-cell routing is also possible.
+
+• The physical design and layout of logic cells ensure that:
+
+  - When placed into rows, their heights match.
+  - Neighbouring cells can abut side by side, which provides natural connections for power and ground lines in each row.
+
+
+FULL CUSTOM DESIGN
+
+[Diagram: Placement and Routing – Not an Easy Task]
+
+• Standard cell-based design is often called semi-custom design.
+  - The cells are pre-designed for general use.
+
+• In full custom design, the entire mask design is done anew without the use of any library.
+
+  - The development cost of such a design style is prohibitively high.
+  - The concept of design reuse is becoming popular to reduce design cycle time and cost.
+    (IP Code)
+
+• The most rigorous full custom design can be the design of a memory cell.
+  - Static or dynamic.
+  - Since the same layout design is replicated, there would not be any alternative to high-density memory chip design.
+
+• For logic chip design, a good compromise can be achieved by combining different design styles on the same chip.
+
+  - Standard cell, data-path cell and PLAs.
+
+• In real full-custom layout, the geometry, orientation and placement of every transistor is done individually by the designer.
+
+  - Design productivity is usually very low (typically 10 to 20 transistors per day, per designer).
+
+• In digital CMOS VLSI, full custom design is rarely used due to the high labour cost.
+
+  - Exceptions to this include the design of high-volume products such as memory chips, high-performance microprocessors and FPGA masters.
+
+
+COMPARISON OF DIFFERENT DESIGN STYLES
+
+                 FPGA       Gate Array     Standard Cell     Full Custom
+
+Cell Size        Fixed      Fixed          Fixed Height      Variable
+
+Cell Type        Programmable Fixed         Variable          Variable
+
+Cell Placement   Fixed      Fixed          In Row            Variable
+
+Interconnect     Programmable Variable     Variables         Variable
+
+Design Time      Very Fast  Fast           Medium            Slow
