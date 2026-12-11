@@ -1,0 +1,247 @@
+
+Arithmetic Operators
+
++   unary (sign) plus
+-   unary (sign) minus
++   binary plus (add)
+-   binary minus (subtract)
+*   multiply
+/   divide
+%   modulus
+**  exponentiation
+
+Examples:
+-(b+c)
+(a-b) + (c*d)
+(a+b) / (a-b)
+a % b
+a**3 = a^3
+
+Arithmetic Operator
+ ├── Unary
+ │     +A
+ │     -B
+ │     -(A+B)
+ └── Binary
+       A+B
+       A-B
+       A*B
+       ...
+
+Logical Operators
+
+!   - logical negation
+&&  - logical AND
+||  - logical OR
+
+Ex:
+(done && ack)
+(a || b)
+!(a && b)
+((a>b) || (c==0))
+((a>b) && !(b>c))
+
+&& truth table:
+A  B  | A&&B
+F  F  |  F
+F  T  |  F
+T  F  |  F
+T  T  |  T
+
+|| truth table:
+A  B  | A||B
+F  F  |  F
+F  T  |  T
+T  F  |  T
+T  T  |  T
+
+! truth table:
+A | !A
+T |  F
+F |  T
+
+- The value 0 is treated as logical False, while any non-zero value
+  is treated as TRUE.
+- Logical operators return either 0 (FALSE) or 1 (TRUE).
+
+Relational Operators
+
+!=  not equal
+==  equal
+>=  greater or equal
+<=  less or equal
+>   greater
+<   less
+
+Ex:
+(a != b)
+((a+b) == (c-d))
+((a>b) && (c<d))
+(count <= 0)
+
+Bitwise Operators
+
+~   bitwise NOT
+&   bitwise AND
+|   bitwise OR
+^   bitwise exclusive-OR
+~^  bitwise exclusive-NOR
+
+Ex:
+wire a, b, c, d, f1, f2, f3, f4;
+assign f1 = ~a | b;
+assign f2 = (a & b) | (b & c) | (c & a);
+assign f3 = a ^ b ^ c;
+assign f4 = (a & ~b) | (b & c & ~d);
+
+- Bitwise operators operate on bits, and return a value that is also a bit.
+
+Reduction Operators
+
+Trying to reduce a set of items into a single item.
+
+[ | | | | ...... | ]
+        \  |  /
+         ( OP )      Reduction op = unary
+           |
+       single bit
+
+- Reduction operator accepts a single word operand and produces a
+  single bit as output.
+- Operates on all the bits within the word.
+
+&   - reduction AND
+|   - reduction OR
+~&  - reduction NAND
+~|  - reduction NOR
+^   - reduction EX-OR
+~^  - reduction EX-NOR
+
+Ex:
+wire [3:0] a, b, c; wire f1, f2, f3;
+assign a = 4'b0111;
+assign b = 4'b1100;
+assign c = 4'b0100;
+assign f1 = ^a;            // gives a 1  (bit-by-bit EX-OR of a)
+assign f2 = &(a ^ b);      // gives a 0
+assign f3 = ^a & ~^b;      // gives a 1
+
+wire [3:0] x; wire y;
+assign y = &x;    // Reduction op (4-input AND gate on x -> y)
+
+Working:
+a = 0111
+b = 1100
+c = 0100
+
+f1 = 0 ^ 1 ^ 1 ^ 1 = 1
+a ^ b = 1011
+f2 = 0
+f3 => ^a = 1
+      ~^b = 1
+      1 & 1 = 1
+
+
+Shift Operators
+
+>>   shift right
+<<   shift left
+>>>  arithmetic shift right
+
+Example:
+wire [15:0] data, target;
+assign target = data >> 3;
+assign target = data >>> 2;
+
+>>  : 0 shifts in from the left, bits move right
+<<  : 0 shifts in from the right, bits move left
+
+>>> :: 2's complement number system
+ sign bit -> [1|0|1|0|0|1|0]
+ 1 -> -ve
+ 0 -> +ve
+
+shift right : /2
+shift left  : *2
+
+-ve nos : shift in 1
++ve nos : shift in 0
+
+Conditional Operators
+
+cond_expr ? true_expr : false_expr;
+
+Example:
+wire a, b, c;
+wire [7:0] x, y, z;
+assign a = (b > c) ? b : c;
+assign z = (x == y) ? x+2 : x-2;
+
+Concatenation Operators: Joins together bits from two or more
+comma-separated expressions.
+{ ---- , ---- , ---- }
+
+Replication Operators: Joins together n copies of an expression m,
+where n is a constant.
+{n{m}}
+
+Example:
+assign f = {a, b};
+assign f = {a, 3'b101, b};
+assign f = {x[2], y[0], a};
+assign f = {2'b10, 3{2'b01}, x};
+
+module operator_example (x, y, f1, f2);
+  input x, y;
+  output f1, f2;
+  wire [9:0] x, y; wire [4:0] f1; wire f2;
+  assign f1 = x[4:0] & y[4:0];
+  assign f2 = x[2] | ~f1[3];
+  assign f2 = ~&x;
+  assign f1 = f2 ? x[9:5] : x[4:0];
+endmodule
+
+// An 8 bit adder description
+module parallel_adder (sum, cout, in1, in2, cin);
+  input [7:0] in1, in2;
+  input cin;
+  output [7:0] sum;
+  output cout;
+
+  assign #20 {cout, sum} = in1 + in2 + cin;
+endmodule
+
+Operator Precedence
+
+- Operators on same line have the same precedence.
+- All operators associate left to right in an expression, except ?:
+- Parentheses can be used to change the precedence.
+
+(Highest)
++  -  !  ~   (unary)
+**
+*  /  %
+<<  >>  >>>
+<  <=  >  >=
+==  !=  ===  !==
+&  ~&
+^  ~^
+|  ~|
+&&
+||
+?:
+(Lowest)
+
+Signal Strength:
+Rank  Strength  Meaning
+1.    supply    strongest
+2.    strong    strong
+3.    pull      pull strength
+4.    weak      weak
+5.    large     charge strength
+6.    medium    charge strength
+7.    small     charge strength
+8.    highz     weakest / no drive
+
+- Relational operators operate on numbers, and return a Boolean
+  value (true or false).
