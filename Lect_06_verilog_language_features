@@ -21,4 +21,14 @@ a variable i verilig belongs to one of two data types :
 
 2.REGISTER
 > retains the last value assigned to it.
-> often used to represent storage elements,but sometimes it can translate to aombinational also.
+> often used to represent storage elements,but sometimes it can translate to combinational also.
+
+NET DATA TYPES :-
+> net represent connection between hardware elements.
+> net are continuously driven by the ouputs of the device they are connected to.
+> nets are 1-bit value default unless they are declared explicitely as vector - also the default value of net is "Z".
+> various "net" data types are supported for synthesis in verilog : wire,wor,wand,tri,supply0,supply1.....
+> "wire" and "tri" are equivalent;when there are multiple drivers driving them,the driver outputs are shared together.
+> "wor" and "wand" inserts an "OR" and "AND" gate respectively at the connection.
+> "supply0" and "supply1" model the power supply connections.
+> the net data type "wire' is most common.
