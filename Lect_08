@@ -1,0 +1,35 @@
+VERILOG PROVIDE A SET OF PREDEFINE LOGIC GATE IN VERILOG.
+CAN BE INSTANTIATED WITHIN A MODULE TO CREAT A STRUCTURED DESIGN.THE GATE RESPONED TO LOGIC VALUES(0,1,X,Z) IN A LOGICAL WAY.
+
+LIST OF PRIMITIVES--------->
+
+and G (out,in1,in2);
+nand G (out,in1,in2);
+or G (out,in1,in2);
+nor G (out,in1,in2);
+xor G (out,in1,in2);
+xnor G (out,in1,in2);
+not G (out,in);
+buf G (out,in);
+bufif1 G (out,in,ctrl);
+bufif0 G (out,in,ctrl);
+notif0 G (out,in,ctrl);
+notif1 G (out,in,ctrl);
+
+some restriction when instanting primitive gates :-
+> the 'output' posrt must be connected to a net (eg. wire),an output signal is a wire by default,unless explicitly declared as a register.
+> the input port may be connected to nets or register type variable.
+> they have a single output but can have any number of inputs (except not and buf)
+> when instantiating a gate,an optional delay may be specified,used for simulation,logic synthesis toolignore the timeof delays.
+
+"the timescale directive" :-
+> often in a single simulation,delay value in one module need to be specified in terms of same time unit,while those in some other module need to be specified in terms of some other time unit.
+> the timescale compiler directive can be used : `timescale <reference_time_unit>/<time_precision>.
+> the <reference_time_unit> specifies the unit of measurement for time.
+> the <time_precision> specifies the precision to which the delay are rounded off during simulation.valid value for specifying time unit and time precision are 1,10,100....
+
+
+"specifying connectivity during instantiation" :-
+> when a module is instantiated within another module there are two ways to specify the connectivity of the signal lines between the two modules
+> positional association :- the parameters of the module being instatntiated are listed in the same order as in the origional module description.
+> explicit association :- the parameter of the module being instantiated are listed in arbitary order,chance of error is less.
