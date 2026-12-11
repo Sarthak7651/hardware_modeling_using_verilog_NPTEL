@@ -1,0 +1,37 @@
+Register_data_types :-
+> in verilog a 'register' is a variable that can 'hold' a value until it is reassigned.
+ * unlike "net" that is continuously driven and connot hold any value.
+ * does not necessarily mean that it will map to a hardware register during synthesis.
+ * combinational ckt specification can also use register tpye variable.
+> register data types supported by verilog :-
+1. reg : most widely used
+2. integer : used for loop counting (typical use)
+3. real : used to store floating-point number
+4. time : keeps track of simulation time (not used in synthesis)
+
+"reg" data type :-
+> default value of reg data types is "X"
+> it can be assigned a value in synchronism with a clock or even otherwise.
+> the declaration explicitly specifies the size (default is 1 - bit); reg x,y : signle bit reg variable ; reg [15:0] bus :  a 16 bit bus ;
+> treat as the unsigned number in arithmetic expression.
+> must be used when we model actual sequential hardware element like counter,shift register,etc.
+
+
+"INTEGER" data types :-
+> it is a general purpose register data type used for manipulating quantities.
+> more convenient to use insituation like loop counting that 'reg'.
+> it is treated as a 2's complement signed integer in arithmetic expression.
+> default size is 32-bit;however the synthesis tool tries to determine the size using data flow analysis.
+
+"real" data types :-
+> used to store floating-point number
+> when a real value is assigned to an integer the real number is rounded off to the nearest integer.
+
+"time" data types :-
+> in verilog,simulation is carried out with respect to a logical clock called simulation time.
+> the 'time' data type can be store simulation time.
+> the system function "$time" fives the current simulation time.
+
+"vectors" :-
+> net or reg type variable can be declared a vector of multiple bit widths,if bit width is not specified,default size is 1 bit.
+> vector are declared by specifying a range [range1 : range2] where range1 is always the most significant bit(MSB) and range2 is the LSB.
