@@ -1,4 +1,4 @@
-# Verilog Blocking and Non-Blocking Assignments (Part 1)
+# Verilog Blocking and Non-Blocking Assignments
 
 How procedural assignments work in Verilog: blocking (`=`) vs non-blocking (`<=`), the register swapping example, and the rules for using them.
 
