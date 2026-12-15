@@ -1,82 +1,80 @@
-# Verilog Practice
+# Hardware Modeling using Verilog (NPTEL)
 
-A collection of Verilog HDL programs and digital design experiments created for learning and practicing hardware description and RTL design.
+Verilog designs and testbenches I wrote while following the NPTEL course **Hardware Modeling using Verilog** by Prof. Indranil Sengupta, IIT Kharagpur. The repository covers the course from basic gate-level modeling through sequential design, testbenches, pipelining and a simple processor.
 
-This repository contains simple implementations and experiments that help build an understanding of how digital circuits are described, simulated, and represented using Verilog.
+## About the course
 
-## About
+- **Course:** Hardware Modeling using Verilog (NPTEL / SWAYAM)
+- **Instructor:** Prof. Indranil Sengupta, IIT Kharagpur
+- **Duration:** 8 weeks
+- **Focus:** Writing synthesizable Verilog, modeling combinational and sequential circuits, writing testbenches, and completing small case studies
 
-The purpose of this repository is to practice the fundamentals of **Verilog HDL** and gradually develop a stronger understanding of digital logic and hardware design.
+## Topics covered
 
-It can be used as a reference for students, beginners, or anyone getting started with Verilog and RTL development.
+| Week | Topic |
+|------|-------|
+| 1 | Introduction to the digital circuit design flow |
+| 2 | Verilog variables, operators and language constructs |
+| 3 | Modeling combinational circuits |
+| 4 | Modeling sequential circuits |
+| 5 | Testbenches and design simulation |
+| 6 | Behavioral versus structural modeling |
+| 7 | Pipelining, memory and other modeling issues |
+| 8 | Processor design using Verilog |
 
-## Topics Covered
+## Repository structure
 
-* Verilog HDL fundamentals
-* Combinational logic
-* Sequential logic
-* Registers and counters
-* Digital circuit design
-* Modular design
-* Testbenches
-* Simulation
-* RTL concepts
-* Basic arithmetic circuits
-* Hardware schematics
-
-## Repository Structure
-
-The repository is organized into different folders, with each folder focusing on a particular Verilog concept or digital design problem.
-
-```text
-Verilog_Practice/
-├── Practice Modules
-├── Testbenches
-├── Simulation Files
-└── Schematics
+```
+.
+├── week1_.../
+├── week2_.../
+├── ...
+└── README.md
 ```
 
-The examples range from basic Verilog constructs to small digital circuits, making the repository suitable for hands-on practice.
+> Update the tree above to match your actual folder names.
 
-## Getting Started
+Each design normally has two files:
 
-Clone the repository:
-
-```bash
-git clone https://github.com/Sarthak7651/Verilog_Practice.git
-cd Verilog_Practice
-```
-
-Open the Verilog (`.v`) files using your preferred Verilog editor, simulator, or FPGA development environment.
+- `<design>.v`: the RTL module
+- `<design>_tb.v`: the testbench that drives and checks it
 
 ## Tools
 
-The Verilog programs can be simulated or synthesized using tools such as:
+- **Simulator:** Xilinx Vivado (XSim) *(change this to the tool you actually used, for example Icarus Verilog or ModelSim)*
+- **Waveform viewer:** Vivado waveform window *(or GTKWave)*
 
-* Icarus Verilog
-* Verilator
-* ModelSim / Questa
-* Xilinx Vivado
-* Other Verilog-compatible tools
+## How to run
 
-## Learning Objectives
+### Using Icarus Verilog and GTKWave
 
-This repository aims to help with:
+```bash
+iverilog -o sim <design>.v <design>_tb.v
+vvp sim
+gtkwave dump.vcd
+```
 
-* Understanding Verilog syntax and constructs
-* Translating digital logic into HDL
-* Writing and organizing RTL modules
-* Creating basic testbenches
-* Simulating digital designs
-* Understanding hardware behavior from Verilog code
-* Developing a foundation for more advanced FPGA and digital design projects
+### Using Vivado
 
-## Contributing
+1. Create a new RTL project.
+2. Add `<design>.v` as a design source and `<design>_tb.v` as a simulation source.
+3. Set the testbench as the top simulation module.
+4. Run behavioral simulation and inspect the waveforms.
 
-Suggestions, improvements, additional examples, and corrections are welcome.
+## What I learned
 
-Feel free to open an issue or submit a pull request.
+- Writing synthesizable combinational and sequential logic, including FSMs
+- Correct use of blocking and non-blocking assignments
+- Structural and behavioral modeling styles and when to use each
+- Writing self-checking testbenches and reading waveforms
+- Pipelining and memory modeling
+- Putting the pieces together in a small processor design
 
-## License
+## Author
 
-This project is intended primarily for educational and practice purposes.
+**Sarthak**
+GitHub: [@Sarthak7651](https://github.com/Sarthak7651)
+
+## Acknowledgements
+
+- Prof. Indranil Sengupta, IIT Kharagpur, and the NPTEL team for the course material
